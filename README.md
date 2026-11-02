@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-In development (`pnpm start`), requests automatically route to local endpoints (`http://10.0.2.2:4000/api` on Android emulators, `http://localhost:4000/api` on iOS simulators and web; set `EXPO_PUBLIC_DEV_API_URL` to a LAN address for physical devices). In production builds (`expo export`), requests automatically route to the hosted backend (`https://api.concomp.app/api` or configured `EXPO_PUBLIC_PROD_API_URL`). Restart Metro after changing public environment values.
+In development (`pnpm start`), requests automatically route to local endpoints (`http://10.0.2.2:4000/api` on Android emulators, `http://localhost:4000/api` on iOS simulators and web; set `EXPO_PUBLIC_DEV_API_URL` to a LAN address for physical devices). In production builds (`expo export`), requests automatically route to the hosted backend (`https://kazisafeapi.onrender.com/api` or configured `EXPO_PUBLIC_PROD_API_URL`). Restart Metro after changing public environment values.
 
 The Android package is com.kazisafe.safety and the callback scheme is kazisafe. Background GPS and remote push require an Android development or release build with the configured native plugins. Expo Go and a successful JS export do not verify those device capabilities.
 

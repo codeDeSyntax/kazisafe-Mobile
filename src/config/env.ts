@@ -39,7 +39,7 @@ export const getLocalEndpoint = (): string => {
  * Default hosted production backend endpoint.
  * Overridable via EXPO_PUBLIC_PROD_API_URL, EXPO_PUBLIC_HOSTED_API_URL, or EXPO_PUBLIC_API_URL.
  */
-export const DEFAULT_HOSTED_URL = 'https://api.concomp.app/api';
+export const DEFAULT_HOSTED_URL = 'https://kazisafeapi.onrender.com/api';
 
 export function isLocalUrl(urlStr: string): boolean {
   try {
@@ -115,4 +115,3 @@ export const env = {
   apiUrl: activeUrl,
   requestTimeoutMs: 15_000,
 } as const;
-
