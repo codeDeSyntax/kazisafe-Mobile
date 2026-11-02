@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "KaziSafe",
+    "slug": "kazisafe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/concomp-safety-mark.png",
+    "scheme": "kazisafe",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/brand/concomp-safety-mark.png"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#3dcbc0",
+        "foregroundImage": "./assets/brand/concomp-safety-mark.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.kazisafe.safety"
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/brand/concomp-safety-mark.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f3fcfa",
+          "image": "./assets/brand/concomp-safety-mark.png",
+          "imageWidth": 96,
+          "dark": {
+            "backgroundColor": "#030c0a"
+          }
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "locationWhenInUsePermission": "Allow KaziSafe to share your location during an active work visit."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

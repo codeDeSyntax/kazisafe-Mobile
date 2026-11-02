@@ -1,0 +1,22 @@
+@layer base {
+  :root {
+    --text: #051110;
+    --background: #f3fcfa;
+    --primary: #3dcbc0;
+    --secondary: #dd93e2;
+    --accent: #d86c99;
+  }
+  .dark {
+    --text: #effaf9;
+    --background: #030c0a;
+    --primary: #33c1b6;
+    --secondary: #671d6d;
+    --accent: #912753;
+  }
+}
+:root {
+  --font-display: 'Manrope_400Regular', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-rounded: 'SF Pro Rounded', sans-serif;
+  --font-serif: Georgia, serif;
+}
