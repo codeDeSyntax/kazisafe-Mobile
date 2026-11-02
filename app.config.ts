@@ -5,6 +5,13 @@ import appJson from "./app.json";
 const config: ExpoConfig = {
   ...(appJson.expo as ExpoConfig),
   owner: "josiah-ok",
+  runtimeVersion: {
+    policy: "appVersion",
+  },
+  updates: {
+    url: "https://u.expo.dev/59970f63-71f3-467b-ae6f-6ba86bd98f63",
+    checkAutomatically: "ON_LOAD",
+  },
   extra: {
     ...(appJson.expo as ExpoConfig).extra,
     eas: {
