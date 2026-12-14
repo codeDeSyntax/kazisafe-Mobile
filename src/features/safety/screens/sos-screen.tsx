@@ -47,7 +47,7 @@ export function SosScreen() {
     </Card>}
     <Section>What an alert includes</Section><Card><Note>Artisan: {artisan}{'\n'}Visit: {active ? active.clientName + ' · ' + active.destination : 'No active visit'}{'\n'}The server records the alert time and the latest available location, including its age. An SOS can be recorded without GPS.</Note></Card>
     <Section>Intended contacts</Section><Note>{recipients.length ? recipients.map(c => c.name).join(', ') : 'No eligible accepted contacts selected. Add contacts and have them accept invitations before relying on notifications.'}</Note>
-    <Section>If you need help now</Section><Note>Contact local emergency services or a trusted person directly. KaziSafe does not dispatch emergency services, and notification delivery is not guaranteed.</Note>
+    <Section>If you need help now</Section><Note>Contact local emergency services or a trusted person directly. weksafe does not dispatch emergency services, and notification delivery is not guaranteed.</Note>
     <Feedback colors={colors} message={error} onClose={() => setError(null)} />
   </SafetyScreen>;
 }

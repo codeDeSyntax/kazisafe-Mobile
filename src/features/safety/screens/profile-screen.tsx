@@ -30,7 +30,7 @@ export function ProfileScreen() {
       {saved && <Text accessibilityLiveRegion="polite" style={{ color: colors.successText }}>{safety.preview ? 'Profile draft saved for this preview.' : 'Profile saved to your account.'}</Text>}
       <Note>{safety.preview ? 'Profile changes stay in this preview.' : 'Enter your phone number so trusted contacts can reach you.'}</Note>
     </View>
-    <Section>Make yourself comfortable</Section><Note>Choose how KaziSafe looks on this device.</Note>
+    <Section>Make yourself comfortable</Section><Note>Choose how weksafe looks on this device.</Note>
     <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
       {(['light', 'dark', 'system'] as ThemeMode[]).map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{ selected: mode === option }} onPress={() => setMode(option)} style={{ flex: 1, borderRadius: 16, paddingVertical: 20, alignItems: 'center', backgroundColor: mode === option ? colors.primary : colors.subtle }}><Text style={{ color: mode === option ? colors.onPrimary : colors.text, fontWeight: '700' }}>{option[0].toUpperCase() + option.slice(1)}</Text></Pressable>)}
     </View>

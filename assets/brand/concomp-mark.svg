@@ -1,5 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" rx="200" fill="#3dcbc0"/>
-  <path d="M512 180 780 280 740 600Q680 760 512 840 344 760 284 600L244 280Z" fill="none" stroke="#051110" stroke-width="36" stroke-linejoin="round"/>
-  <path d="m380 505 95 95 180-200" fill="none" stroke="#051110" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="leftFacet" x1="230" y1="200" x2="512" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#29e648" />
+      <stop offset="100%" stop-color="#4deac3" />
+    </linearGradient>
+    <linearGradient id="rightFacet" x1="512" y1="185" x2="795" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4deac3" />
+      <stop offset="100%" stop-color="#7cefbb" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="240" fill="#020d04" />
+  <path
+    d="M512 182V836C507 836 502 835 497 833C350 775 232 644 232 472V298C232 279 243 262 260 253C336 213 424 182 512 182Z"
+    fill="url(#leftFacet)"
+  />
+  <path
+    d="M512 182C600 182 688 213 764 253C781 262 792 279 792 298V472C792 644 674 775 527 833C522 835 517 836 512 836V182Z"
+    fill="url(#rightFacet)"
+  />
+  <path
+    d="M512 310C424 310 356 378 356 462C356 568 474 684 503 712C508 717 516 717 521 712C550 684 668 568 668 462C668 378 600 310 512 310Z"
+    fill="#020d04"
+  />
+  <circle cx="512" cy="456" r="76" fill="#eefdf1" />
+  <path
+    d="M477 458L501 482L549 432"
+    stroke="#020d04"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

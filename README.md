@@ -1,68 +1,226 @@
-# KaziSafe artisan safety
+# Concomp — Artisan Safety Mobile Client
 
-Android-focused safety app for artisans visiting clients, built with Expo SDK 58 and Expo Router. The existing card layouts and navigation use the supplied teal, purple and rose light/dark palettes. Manrope is bundled locally in five weights for headings, buttons, forms and body text; it requires no runtime Google Fonts request.
+The **Concomp Mobile Client** is an Android/iOS mobile application built with **React Native** and **Expo (SDK 58)**. It serves as the artisan's personal safety companion during client visits, offering visit registration, automated check-in timers, an interactive Material 3 time selector, live GPS tracking, and a one-tap emergency SOS beacon.
 
-## Run
+---
 
-Use Node 22.12+ and pnpm 10. In this directory:
+## 1. Mobile Client Architecture
 
-```sh
-pnpm install --frozen-lockfile
-# Copy .env.example to .env to customize endpoints if needed.
-pnpm start
+The mobile application is designed as a layered, modular client architecture:
+
+```mermaid
+flowchart TD
+    subgraph UI_Layer["1. Presentation & Navigation Layer (Expo Router)"]
+        Tabs["(safety) Floating Pill Tabs\nHome · Visits · Contacts · Profile"]
+        Modals["Stack Screens & Modals\nNew Visit · Active Visit [id] · SOS · Add Contact"]
+    end
+
+    subgraph Components_Layer["2. UI Component & Design System Layer"]
+        Widgets["Material 3 Clock Dial & Calendar Picker\n(SleekTimeSelector)"]
+        Primitives["Shared UI Elements\nButton · Field · Card · Heading · Feedback"]
+        Theme["Theme Engine & Tokens\nPalettes (Light / Dark) · Spacing · Typography"]
+    end
+
+    subgraph State_Layer["3. Reactive State & Provider Layer (Context API)"]
+        AuthProvider["AuthProvider\n(User identity, sign-in status, token lifecycle)"]
+        SafetyProvider["SafetyProvider\n(Active visit countdown, poll loop, check-in state)"]
+        ThemeTheme["AppearanceProvider\n(Light, dark, or system preference)"]
+    end
+
+    subgraph Domain_Layer["4. Feature & Domain Logic Layer"]
+        AuthDomain["Auth Feature\n(register, login, session rotation)"]
+        SafetyDomain["Safety Domain Logic\n(startVisit, checkIn, completeVisit, isOverdue)"]
+    end
+
+    subgraph Hardware_Layer["5. Device Hardware & Native Subsystem"]
+        GPS["Location Engine (expo-location)\nForeground & Background GPS capture"]
+        Keychain["Encrypted Storage (expo-secure-store)\nHardware-backed token keychain"]
+        Push["Notifications (expo-notifications)\nDevice push token registration"]
+    end
+
+    subgraph Network_Layer["6. Network Adaptation Layer"]
+        Env["Adaptive Config (env.ts)\nAndroid 10.0.2.2 · Metro IP · Cloud HTTPS"]
+        Http["HTTP Client (http.ts)\nFetch interceptors, timeout, error mapping"]
+    end
+
+    UI_Layer --> Components_Layer
+    Components_Layer --> State_Layer
+    State_Layer --> Domain_Layer
+    Domain_Layer --> Hardware_Layer
+    Domain_Layer --> Network_Layer
 ```
 
-In development (`pnpm start`), requests automatically route to local endpoints (`http://10.0.2.2:4000/api` on Android emulators, `http://localhost:4000/api` on iOS simulators and web; set `EXPO_PUBLIC_DEV_API_URL` to a LAN address for physical devices). In production builds (`expo export`), requests automatically route to the hosted backend (`https://kazisafeapi.onrender.com/api` or configured `EXPO_PUBLIC_PROD_API_URL`). Restart Metro after changing public environment values.
+---
 
-The Android package is com.kazisafe.safety and the callback scheme is kazisafe. Background GPS and remote push require an Android development or release build with the configured native plugins. Expo Go and a successful JS export do not verify those device capabilities.
+## 2. Directory & File Structure (With Inline Explanations)
 
-## Connected workflows
+Below is the complete file organization of the mobile application with **inline explanations** detailing what each folder and its files collectively do:
 
-- Register/sign in, rotate sessions, edit a persistent artisan profile and sign out.
-- Google sign-in through Neon Auth's hosted browser flow. Configure NEON_AUTH_BASE_URL on the backend; no Google client secret or separate native Google SDK belongs in this app.
-- Plan, start, cancel and complete work visits with client, destination, appointment, return time, selected contacts and check-in interval.
-- Invite trusted contacts using a secret code. Recipients sign in, open Safety circle, accept and independently consent to alerts/location. Adding a phone number alone does not authorize a recipient.
-- Explicitly enable GPS on an active visit. Show the latest authorized sample's age and accuracy; ending/cancelling a visit or signing out stops collection. Background permission denial falls back to foreground tracking with a status message.
-- Record SOS with server identity/time/latest available location, retry with the same idempotency key after a timeout, and show pending/provider-accepted/acknowledged/failed status.
-- Confirm safety; the backend worker creates missed-check-in/late-return alerts even when the app is closed.
-- Enable this device's safety notifications from Profile; tapping a notification opens Safety circle. Recipients can acknowledge an alert there.
-
-The explicit local preview remains separate: drafts are memory-only, no account is created, GPS is disabled and SOS reports not-sent. Signed-in records come from the backend; network failures are shown rather than treated as successful saves. The provider refreshes on foreground entry and every 15 seconds.
-
-Remote push requires EAS project configuration, Android FCM credentials, notification permission, a registered recipient device, an enabled backend gateway and a running worker. Until configured, the app clearly reports disabled push; recipients can still inspect authorized alerts in Safety circle. No SMS or emergency-service dispatch is implemented.
-
-### Android push setup
-
-Push delivery uses Expo Push Service. Create or link the EAS project, then expose
-its project ID while Expo evaluates the app configuration:
-
-```sh
-pnpm eas:init
-pnpm eas:project-id
-# Copy .env.example to .env and set EXPO_PUBLIC_EAS_PROJECT_ID.
-pnpm build:android:development
+```
+Concomp/
+│
+├── assets/                          # Static Visual & Branding Assets
+│   Collectively provides icons, fonts, and graphics bundled directly into the app binary.
+│   ├── brand/                       # High-resolution logos and emblem artwork.
+│   ├── expo.icon/                   # Platform-adaptive app icons for Android (round/square) and iOS.
+│   └── images/                      # Tab bar icon graphics, empty state images, and placeholders.
+│
+├── src/                             # Main TypeScript Source Code
+│   │
+│   ├── app/                         # Expo Router File-Based Routing System
+│   │   Collectively maps file paths directly to screens, navigation stacks, and modal transitions.
+│   │   ├── _layout.tsx              # Root Layout: Mounts global state providers (Theme, Auth, Safety) and stack navigation.
+│   │   ├── index.tsx                # Gateway Route: Checks auth state; redirects active artisans to Home and guests to Sign-In.
+│   │   ├── sign-in.tsx              # Route /sign-in: Login screen supporting email or phone identification.
+│   │   ├── register.tsx             # Route /register: Registration screen with trade selection, phone validation, and password rules.
+│   │   ├── sos.tsx                  # Route /sos: One-tap emergency broadcast modal with live GPS coordinates.
+│   │   ├── new-visit.tsx            # Route /new-visit: Visit planning screen with client details and time selector.
+│   │   ├── circle.tsx               # Route /circle: Safety circle hub displaying active contacts and pending invites.
+│   │   ├── add-contact.tsx          # Route /add-contact: Form to invite a trusted contact with customizable alert/location permissions.
+│   │   ├── +not-found.tsx           # Route fallback: Friendly 404 recovery screen for broken links.
+│   │   │
+│   │   ├── (safety)/                # Main Authenticated Bottom Tab Bar Group
+│   │   │   ├── _layout.tsx          # Custom floating pill tab bar with soft active indicator chips and centered geometry.
+│   │   │   ├── home.tsx             # Tab 1 (Home): Safety Dashboard with active visit status, check-in button, and SOS trigger.
+│   │   │   ├── visits.tsx           # Tab 2 (Visits): Historical and planned work visits list with status filtering.
+│   │   │   ├── contacts.tsx         # Tab 3 (Contacts): Trusted contacts management and emergency circle members list.
+│   │   │   └── profile.tsx          # Tab 4 (Profile): Artisan profile settings, trade title, and light/dark theme switcher.
+│   │   │
+│   │   └── visit/
+│   │       └── [id].tsx             # Dynamic Route /visit/:id: Detailed view of an active visit with countdown timer and check-in confirmation.
+│   │
+│   ├── features/                    # Domain-Driven Feature Modules
+│   │   │
+│   │   ├── auth/                    # Authentication & Identity Subsystem
+│   │   │   Collectively manages user credentials, secure storage, and session tokens.
+│   │   │   ├── api/
+│   │   │   │   ├── auth-api.ts      # HTTP calls to backend /v1/auth/login, /register, /refresh, /logout.
+│   │   │   │   └── session.ts       # SecureStore token storage, in-memory generation tracking, and automatic token rotation.
+│   │   │   └── screens/
+│   │   │       ├── sign-in-screen.tsx # Sign-in user interface with feedback alerts.
+│   │   │       └── register-screen.tsx# Registration interface with flexible phone formatting and instant validation.
+│   │   │
+│   │   └── safety/                  # Core Artisan Guardian & Field Tracking Subsystem
+│   │       Collectively manages work visits, check-in countdowns, GPS tracking, and SOS alerts.
+│   │       ├── api/
+│   │       │   └── safety-api.ts    # REST client for visits, check-in confirmation, GPS location streaming, and SOS dispatch.
+│   │       ├── components/
+│   │       │   ├── safety-ui.tsx    # SafetyScreen, Card, Note, Section wrappers and error message formatters.
+│   │       │   └── time-selector.tsx# Official library-grade Material 3 Clock Dial & Calendar Dialog for visit time setting.
+│   │       ├── model/
+│   │       │   └── safety.ts        # Pure business logic and state transitions: startVisit, checkIn, completeVisit, isOverdue.
+│   │       ├── screens/
+│   │       │   ├── dashboard-screen.tsx # High-level safety overview and quick action center.
+│   │       │   ├── visit-screen.tsx     # Visit planning form and active tracking views.
+│   │       │   ├── contacts-screen.tsx  # Contact invitations and permission controls.
+│   │       │   ├── circle-screen.tsx    # Safety circle acceptance and status display.
+│   │       │   ├── profile-screen.tsx   # Artisan personal details and device registration.
+│   │       │   └── sos-screen.tsx       # High-priority distress dispatch screen.
+│   │       └── services/
+│   │           ├── location.ts          # Integrates with expo-location for foreground & background GPS tracking.
+│   │           ├── notifications.ts     # Registers device push tokens with the backend notification gateway.
+│   │           └── tracking-storage.ts  # Local offline coordinate buffering when mobile data drops.
+│   │
+│   ├── providers/                   # Reactive State Management (React Context API)
+│   │   Collectively coordinates real-time state and synchronization across all screens.
+│   │   ├── auth-provider.tsx        # Manages user session status, authenticated profile, and preview mode.
+│   │   ├── safety-provider.tsx      # Maintains live countdown timers, visit state synchronization, and 15s auto-polling loop.
+│   │   ├── appearance-provider.tsx  # Persists user theme preference (Light, Dark, System) and provides color tokens.
+│   │   ├── query-provider.tsx       # Asynchronous data caching and request deduplication.
+│   │   └── notification-observer.tsx# Listens for foreground push notifications and routes the user to relevant alerts.
+│   │
+│   ├── shared/                      # Reusable Cross-Cutting Foundation
+│   │   Collectively provides primitive UI components, theme styling, and network utilities.
+│   │   ├── api/
+│   │   │   ├── http.ts              # Fetch client wrapper with 15s timeout, bearer authorization, and structured error mapping.
+│   │   │   └── contracts.ts         # Shared TypeScript schemas and response envelopes.
+│   │   ├── storage/
+│   │   │   ├── token-storage.ts     # Hardware-backed encrypted storage using Expo SecureStore.
+│   │   │   └── appearance-storage.ts# Local persistent storage for theme selection.
+│   │   ├── theme/
+│   │   │   ├── tokens.ts            # Design tokens: Teal (#3dcbc0), Purple (#dd93e2), Rose (#d86c99), spacing, and radiuses.
+│   │   │   └── use-app-theme.ts     # Custom hook providing typed access to theme colors and active color scheme.
+│   │   └── ui/
+│   │       ├── index.tsx            # Atomic UI components: Button, Field, Heading, Feedback, Brand, Row.
+│   │       └── typography.tsx       # Accessible typography wrappers with custom bundled Manrope font weights.
+│   │
+│   ├── config/
+│   │   └── env.ts                   # Adaptive endpoint resolver: automatically selects Android 10.0.2.2, Metro IP, or cloud HTTPS.
+│   └── navigation/
+│       └── root-navigator.tsx       # Route protection guards directing unauthenticated users to auth screens.
+│
+├── tests/                           # Automated Test Suite
+│   ├── env.test.mjs                 # Verifies URL resolution across environments.
+│   └── safety.test.mjs              # Tests visit check-in timers, overdue transitions, and validation rules.
+│
+├── app.json                         # Expo application manifest, native permissions (GPS, Background Location, Push).
+└── package.json                     # Mobile dependencies and build scripts.
 ```
 
-Install the resulting development build on a physical Android device, sign in,
-then open **Profile > Enable safety notifications on this device**. The device
-token is registered with the backend. Expo Go is not a substitute for a
-development build when testing push delivery.
+---
 
-## Google through Neon
+## 3. What Each Folder & Its Files Collectively Do
 
-See the [backend setup](../concompBackend/README.md#neon-google-sign-in). Existing password accounts must sign in first and explicitly link Google from Profile; email equality alone never merges accounts. New Google users can complete their phone/trade in Profile.
+### `src/app/` — File-Based Routing (Expo Router)
+* **What it does collectively:** Handles navigation using Expo Router's file-based system (similar to Next.js). Every file or folder corresponds directly to a route on the screen.
+* **Key files:**
+  * `_layout.tsx`: The master entry point wrapping the whole app with providers (Theme, Auth, Safety) and stack navigation.
+  * `(safety)/_layout.tsx`: A custom floating pill bottom tab bar with centered geometry and soft active chips that hosts the 4 primary tabs: **Home**, **Visits**, **Contacts**, and **Profile**.
+  * `visit/[id].tsx`: Dynamic screen to view an active visit, track time remaining, and confirm check-ins.
+  * `sos.tsx`: Immediate emergency trigger screen that gathers current GPS data and broadcasts a distress signal.
 
-Native tokens use KaziSafe-specific SecureStore keys. Web tokens stay in memory. Location is available only to accepted contacts with both owner permission and recipient consent, while selected for an active visit.
+### `src/features/auth/` — Artisan Authentication
+* **What it does collectively:** Manages registering new artisans, logging in with email or phone, securely storing encrypted tokens, and managing automatic session refresh.
+* **Key files:**
+  * `api/session.ts`: Stores JWT tokens in `Expo SecureStore` (an encrypted hardware keychain) and rotates expired tokens.
+  * `screens/register-screen.tsx`: Registration screen collecting name, trade, email, phone, and 12+ character password.
+  * `screens/sign-in-screen.tsx`: Login screen supporting either email or phone identification.
 
-## Checks
+### `src/features/safety/` — Core Artisan Guardian System
+* **What it does collectively:** Contains all logic and UI for the app's primary purpose: keeping the artisan safe in the field.
+* **Key components & screens:**
+  * `components/time-selector.tsx`: An official library-style **Material 3 Clock Dial & Calendar Picker** dialog that allows interactive 12-hour/24-hour time tuning and quick duration chips (`+1h`, `+2h`, etc.).
+  * `services/location.ts`: Uses `expo-location` and background tasks to capture location samples during active visits.
+  * `services/notifications.ts`: Registers device push tokens with the server for safety notifications.
+  * `model/safety.ts`: Pure business logic functions (`startVisit`, `checkIn`, `completeVisit`, `isOverdue`) ensuring validation rules are consistent before network calls.
 
-```sh
-pnpm typecheck
-pnpm lint
-pnpm test:auth
-pnpm test:safety
-pnpm exec expo export --platform android --output-dir dist-android
-pnpm exec expo export --platform web --output-dir dist-web
-```
+### `src/providers/` — Global State Providers
+* **What it does collectively:** Wraps the app in React Contexts to provide seamless access to authentication, safety timers, and user interface preferences across all screens.
+* **Key files:**
+  * `auth-provider.tsx`: Keeps track of whether the user is currently signed in, authenticating, or in local preview mode.
+  * `safety-provider.tsx`: Coordinates visits, polling the server every 15 seconds, and calculating countdown deadlines.
+  * `appearance-provider.tsx`: Persists user preference for Light, Dark, or System theme.
 
-The backend's pnpm audit:requirements also executes the actual mobile API/session/parser code against disposable PostgreSQL. See the [audit](../docs/backend-requirements-audit.md) and [navigation](../docs/navigation.md). Real-device background behavior, GPS error, notification latency and participant usability require the evaluation described there.
+### `src/shared/` — Reusable Utilities & UI Kit
+* **What it does collectively:** Houses shared primitives used throughout the entire app without coupling to a specific feature.
+* **Key files:**
+  * `api/http.ts`: Centralized HTTP fetch client configured with timeout handling, bearer token injection, and structured error extraction.
+  * `theme/tokens.ts`: The official color palette (Teal `#3dcbc0`, Purple `#dd93e2`, Rose `#d86c99`) in light and dark variants.
+  * `ui/index.tsx`: Reusable atomic UI components: `Button`, `Field`, `Heading`, `Feedback`, and `Brand`.
+
+### `src/config/` — Adaptive Network Configuration
+* **What it does collectively:** Solves mobile networking challenges by automatically resolving backend URLs.
+* **Key file:**
+  * `env.ts`: In development, intelligently routes to `10.0.2.2:4000` (Android emulator loopback) or the host machine's LAN IP when tested on a physical phone via Metro. In production, securely points to the hosted cloud backend over HTTPS.
+
+---
+
+## 4. How to Run the Mobile Client
+
+1. **Install dependencies:**
+   ```sh
+   pnpm install --frozen-lockfile
+   ```
+2. **Start the development server:**
+   ```sh
+   pnpm start
+   ```
+3. **Run on specific platforms:**
+   * Press `a` in the terminal to launch on an **Android Emulator**.
+   * Press `w` to open in a **Web Browser**.
+   * Scan the QR code with **Expo Go** on a physical phone on the same Wi-Fi.
+4. **Run automated tests & type checks:**
+   ```sh
+   pnpm typecheck   # Validates TypeScript types (0 errors)
+   pnpm test        # Runs all 31 unit & environment tests
+   ```

@@ -1,8 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" rx="220" fill="#3dcbc0"/>
-  <path d="M512 150c-154 0-278 121-278 270 0 218 278 454 278 454s278-236 278-454c0-149-124-270-278-270Z" fill="#fff8ed" stroke="#051110" stroke-width="34" stroke-linejoin="round"/>
-  <circle cx="512" cy="414" r="58" fill="#d86c99" stroke="#051110" stroke-width="28"/>
-  <path d="M390 626c14-112 74-166 122-166s108 54 122 166" fill="#d86c99" stroke="#051110" stroke-width="28" stroke-linecap="round"/>
-  <path d="M650 500c-48 0-86 38-86 86 0 68 86 141 86 141s86-73 86-141c0-48-38-86-86-86Z" fill="#3dcbc0" stroke="#051110" stroke-width="24" stroke-linejoin="round"/>
-  <circle cx="650" cy="580" r="18" fill="#fff8ed" stroke="#051110" stroke-width="16"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <radialGradient id="bgGrad" cx="28%" cy="20%" r="85%">
+      <stop offset="0%" stop-color="#0d2c15" />
+      <stop offset="60%" stop-color="#041508" />
+      <stop offset="100%" stop-color="#020d04" />
+    </radialGradient>
+    <linearGradient id="leftFacet" x1="230" y1="200" x2="512" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#29e648" />
+      <stop offset="100%" stop-color="#4deac3" />
+    </linearGradient>
+    <linearGradient id="rightFacet" x1="512" y1="185" x2="795" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4deac3" />
+      <stop offset="100%" stop-color="#7cefbb" />
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="450" y1="380" x2="580" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eefdf1" />
+      <stop offset="100%" stop-color="#7cefbb" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep forest-obsidian rounded squircle -->
+  <rect width="1024" height="1024" rx="240" fill="url(#bgGrad)" />
+
+  <!-- Subtle radial aura behind shield -->
+  <circle cx="512" cy="500" r="300" fill="#29e648" fill-opacity="0.09" />
+
+  <!-- Left Shield Facet -->
+  <path
+    d="M512 182V836C507 836 502 835 497 833C350 775 232 644 232 472V298C232 279 243 262 260 253C336 213 424 182 512 182Z"
+    fill="url(#leftFacet)"
+  />
+
+  <!-- Right Shield Facet (slight dimensional contrast) -->
+  <path
+    d="M512 182C600 182 688 213 764 253C781 262 792 279 792 298V472C792 644 674 775 527 833C522 835 517 836 512 836V182Z"
+    fill="url(#rightFacet)"
+  />
+
+  <!-- Negative-space Location Pin Silhouette carved cleanly inside Shield -->
+  <path
+    d="M512 310C424 310 356 378 356 462C356 568 474 684 503 712C508 717 516 717 521 712C550 684 668 568 668 462C668 378 600 310 512 310Z"
+    fill="#020d04"
+  />
+
+  <!-- Inner Luminous Beacon Core & Verified Pulse -->
+  <circle cx="512" cy="456" r="76" fill="url(#coreGrad)" />
+  <path
+    d="M477 458L501 482L549 432"
+    stroke="#020d04"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

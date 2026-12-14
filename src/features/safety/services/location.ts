@@ -5,7 +5,7 @@ import { ApiError } from '@/shared/api/http';
 import { authenticatedRequest, ensureSession } from '@/features/auth/api/session';
 import { trackingStorage } from './tracking-storage';
 
-const TASK = 'kazisafe-active-visit-location';
+const TASK = 'weksafe-active-visit-location';
 let foreground: Location.LocationSubscription | null = null;
 let status = 'Location sharing is off.';
 let shutdown: Promise<void> | null = null;
@@ -57,7 +57,7 @@ export async function startTracking(id: string): Promise<string> {
       if (background.status === 'granted') {
         await Location.startLocationUpdatesAsync(TASK, {
           accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 10000,
-          foregroundService: { notificationTitle: 'KaziSafe visit location', notificationBody: 'Sharing during your active work visit. Stop sharing in KaziSafe.', notificationColor: '#33c1b6', killServiceOnDestroy: false },
+          foregroundService: { notificationTitle: 'weksafe visit location', notificationBody: 'Sharing during your active work visit. Stop sharing in weksafe.', notificationColor: '#33c1b6', killServiceOnDestroy: false },
         });
         status = 'Background location sharing started. Android may limit updates.';
         return status;
@@ -69,7 +69,7 @@ export async function startTracking(id: string): Promise<string> {
         if (issue instanceof ApiError && [401, 404, 409].includes(issue.status)) void stopTracking(false).catch(() => undefined);
       });
     });
-    status = 'Foreground-only sharing. Keep KaziSafe open for location updates.';
+    status = 'Foreground-only sharing. Keep weksafe open for location updates.';
     return status;
   } catch {
     await stopTracking();

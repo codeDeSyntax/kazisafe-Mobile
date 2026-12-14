@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "KaziSafe",
-    "slug": "kazisafe",
+    "name": "weksafe",
+    "slug": "weksafe",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/brand/concomp-safety-mark.png",
-    "scheme": "kazisafe",
+    "scheme": "weksafe",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/brand/concomp-safety-mark.png"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#3dcbc0",
+        "backgroundColor": "#020d04",
         "foregroundImage": "./assets/brand/concomp-safety-mark.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.kazisafe.safety"
+      "package": "com.weksafe.safety"
     },
     "web": {
       "output": "server",
@@ -27,11 +27,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#f3fcfa",
+          "backgroundColor": "#eefdf1",
           "image": "./assets/brand/concomp-safety-mark.png",
           "imageWidth": 96,
           "dark": {
-            "backgroundColor": "#030c0a"
+            "backgroundColor": "#030f06"
           }
         }
       ],
@@ -41,7 +41,7 @@
         {
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true,
-          "locationWhenInUsePermission": "Allow KaziSafe to share your location during an active work visit."
+          "locationWhenInUsePermission": "Allow weksafe to share your location during an active work visit."
         }
       ],
       "expo-notifications"

@@ -1,23 +1,26 @@
 export const palettes = {
   light: {
-    text: '#051110', background: '#f3fcfa', primary: '#3dcbc0',
-    secondary: '#dd93e2', deepPurple: '#671d6d', accent: '#d86c99', surface: '#ffffff',
-    subtle: '#e5f5f1', muted: '#526965', border: '#c9e2dc',
-    onPrimary: '#051110', onSecondary: '#051110', onAccent: '#051110',
-    danger: '#a9234b', dangerSurface: '#fce7ee', onDanger: '#ffffff',
-    success: '#d8f5ef', successText: '#16574e',
-    warning: '#fff0d9', warningText: '#76520d',
+    text: '#020d04', background: '#eefdf1', primary: '#29e648',
+    secondary: '#7cefbb', deepPurple: '#0d5c3b', accent: '#4deac3', surface: '#ffffff',
+    subtle: '#e1f7e7', muted: '#3d5c45', border: '#bce7c8',
+    onPrimary: '#020d04', onSecondary: '#020d04', onAccent: '#020d04',
+    info: '#2563eb', infoSurface: '#e8f1ff', infoText: '#1e40af', onInfo: '#ffffff',
+    danger: '#c81e3a', dangerSurface: '#fde8ec', onDanger: '#ffffff',
+    success: '#d8fae0', successText: '#0a6b24',
+    warning: '#fef3c7', warningText: '#92400e', warningSolid: '#d97706', onWarning: '#ffffff',
   },
   dark: {
-    text: '#effaf9', background: '#030c0a', primary: '#33c1b6',
-    secondary: '#671d6d', deepPurple: '#671d6d', accent: '#912753', surface: '#0d1d19',
-    subtle: '#142d27', muted: '#a4c1b9', border: '#28463e',
-    onPrimary: '#030c0a', onSecondary: '#effaf9', onAccent: '#effaf9',
-    danger: '#f59ab9', dangerSurface: '#3a1725', onDanger: '#030c0a',
-    success: '#113b31', successText: '#99e4d3',
-    warning: '#322a17', warningText: '#f0cd8c',
+    text: '#ecfdf0', background: '#030f06', primary: '#29e648',
+    secondary: '#165e3e', deepPurple: '#7cefbb', accent: '#4deac3', surface: '#0b1b10',
+    subtle: '#132a1a', muted: '#99c4a4', border: '#22462d',
+    onPrimary: '#020d04', onSecondary: '#ecfdf0', onAccent: '#020d04',
+    info: '#60a5fa', infoSurface: '#10233d', infoText: '#bfdbfe', onInfo: '#04132b',
+    danger: '#f87171', dangerSurface: '#3b151c', onDanger: '#1b090c',
+    success: '#10351c', successText: '#80f499',
+    warning: '#3b2608', warningText: '#fcd34d', warningSolid: '#fbbf24', onWarning: '#1f1302',
   },
 } as const;
+
 export type Palette = { [K in keyof typeof palettes.light]: string };
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
 export const radius = { sm: 10, md: 16, lg: 24, pill: 999 } as const;

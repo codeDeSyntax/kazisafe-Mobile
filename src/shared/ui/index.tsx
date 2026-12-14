@@ -14,7 +14,7 @@ export function Screen({ colors, children, padded = true }: ScreenProps) {
 }
 export interface BrandProps { colors: Palette; inverse?: boolean }
 export function Brand({ colors, inverse }: BrandProps) {
-  return <View style={styles.brand}><Image accessibilityLabel="KaziSafe safety mark" source={require('../../../assets/brand/concomp-safety-mark.png')} style={styles.brandMark} /><Text style={{ color: inverse ? colors.onPrimary : colors.text, fontSize: 23, fontWeight: '800', letterSpacing: -0.8 }}>KaziSafe</Text></View>;
+  return <View style={styles.brand}><Image accessibilityLabel="weksafe safety mark" source={require('../../../assets/brand/concomp-safety-mark.png')} style={styles.brandMark} /><Text style={{ color: inverse ? colors.onPrimary : colors.text, fontSize: 23, fontWeight: '800', letterSpacing: -0.8 }}>weksafe</Text></View>;
 }
 export interface HeadingProps { title: string; subtitle?: string; colors: Palette }
 export function Heading({ title, subtitle, colors }: HeadingProps) {
