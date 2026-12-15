@@ -63,7 +63,7 @@ export function isLocalUrl(urlStr: string): boolean {
  * - Dev mode: uses local endpoints (10.0.2.2 for Android emulator, localhost for iOS/Web).
  *   Can be overridden with EXPO_PUBLIC_DEV_API_URL, EXPO_PUBLIC_LOCAL_API_URL, or EXPO_PUBLIC_API_URL.
  * - Production mode: uses hosted backend URL (EXPO_PUBLIC_PROD_API_URL, EXPO_PUBLIC_HOSTED_API_URL,
- *   or remote EXPO_PUBLIC_API_URL; defaults to https://api.concomp.app/api).
+ *   or remote EXPO_PUBLIC_API_URL; defaults to https://weksafeapi.onrender.com/api).
  */
 export function resolveApiUrl(
   devMode: boolean = isDev,
